@@ -27,7 +27,7 @@ Development and the first release target the following source revisions. Other b
 |---|---|
 | Minecraft | 1.7.10 |
 | Minecraft Forge | 10.13.4.1614 |
-| MFR runtime library | The CoFH Core version required by the selected MFR runtime build |
+| MFR runtime library | CoFH Core 1.7.10R3.1.4-329 |
 | Java runtime | Java 8 |
 | Reproducible build JDK | Temurin 8u514, `javac 1.8.0_514` |
 | Java bytecode | Class-file major version 52 |
@@ -535,6 +535,7 @@ src/main/java/io/github/gengyunmaster/demonshardspawnfix/hook/AutoSpawnerHook.ja
 src/main/resources/mcmod.info
 verification/src/io/github/gengyunmaster/demonshardspawnfix/verification/TransformerVerification.java
 verification/src/io/github/gengyunmaster/demonshardspawnfix/verification/launch/VerificationTweaker.java
+verification/runtime/io/github/gengyunmaster/demonshardspawnfix/verification/runtime/RuntimeVerificationMod.java
 
 scripts/prepare-upstream.sh
 scripts/prepare-bloodmagic.sh
@@ -886,6 +887,8 @@ Run the complete base-grunt workflow on a dedicated server with the installable 
 - check for class-loading, side-only, transformation, and networking errors.
 
 The universal JAR must not require a client proxy or custom network channel.
+
+For an automated runtime check, build with `-PruntimeVerification`. This adds the development-only `RuntimeVerificationMod` to that verification artifact. On a dedicated server it uses real captured Safari Net tags and a reflection-based test harness to stop at MFR's cached-entity preparation stage before fluid consumption or world insertion. It verifies both captured values for all ten classes, non-exact behavior, and missing-key behavior through the real transformed `activateMachine()` path, then shuts down the server on success. Reflection is confined to this verification source; production code does not use it. The normal build excludes this source directory, and the runtime-verification artifact must not be published.
 
 ## 12. Acceptance criteria
 

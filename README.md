@@ -23,7 +23,7 @@ These versions are used for development and verification:
 | Java runtime | Java 8 |
 | Blood Magic | 1.4.6-LE, revision `e885b9c3feb5999c28ac5201c05ad16d8555df68` |
 | MineFactory Reloaded | 1.7.10R2.8.2.2, revision `7f022ca8b34e07229fc030b9ba83bfd20c94cd0e` |
-| CoFH Core | The version required by the selected MFR runtime build |
+| CoFH Core | 1.7.10R3.1.4-329 |
 
 Other upstream builds require separate compatibility verification. Install the addon on both the client and dedicated server for normal modpack deployment.
 

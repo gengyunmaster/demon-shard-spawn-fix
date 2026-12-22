@@ -46,6 +46,10 @@ sourceSets {
     }
 }
 
+if (project.hasProperty("runtimeVerification")) {
+    sourceSets.main.java.srcDir "verification/runtime"
+}
+
 task verifyTransformer(type: JavaExec) {
     dependsOn verificationClasses
     classpath = sourceSets.verification.runtimeClasspath
