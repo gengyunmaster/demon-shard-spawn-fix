@@ -535,6 +535,7 @@ src/main/java/io/github/gengyunmaster/demonshardspawnfix/hook/AutoSpawnerHook.ja
 src/main/resources/mcmod.info
 
 scripts/prepare-upstream.sh
+scripts/package-dev-jar.py
 scripts/verify-transformer.sh
 scripts/verify-release.sh
 scripts/verify-reproducible.sh

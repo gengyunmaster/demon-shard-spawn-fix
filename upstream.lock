@@ -1,0 +1,13 @@
+MFR_REPOSITORY=https://github.com/DrParadox7/MineFactoryReloaded.git
+MFR_REVISION=7f022ca8b34e07229fc030b9ba83bfd20c94cd0e
+MFR_DEV_SHA256=235828e4ef3563c1885638ca7e6a1119616226e79de5340a60400a9a8bbd3090
+MFR_BUILD_JAVAC=1.8.0_514
+MFR_FORGEGRADLE=1.2-1.0.12
+MFR_IC2_URL=https://maven.ic2.player.to/net/industrial-craft/industrialcraft-2/2.2.828-experimental/industrialcraft-2-2.2.828-experimental-dev.jar
+MFR_IC2_SHA256=cce9c076787749212e3e39874831a5027d22df79fbcbb19b02fe90497a544e52
+MFR_FORESTRY_URL=https://maven.ic2.player.to/net/sengir/forestry/forestry_1.7.10/4.2.9.57/forestry_1.7.10-4.2.9.57-dev.jar
+MFR_FORESTRY_SHA256=48f09145e937766967f510bd5e37f8461dd1d2d9098580fc66b3aee755900c95
+MFR_BUILDCRAFT_URL=https://mod-buildcraft.com/releases/BuildCraft/7.1.23/buildcraft-7.1.23-dev.jar
+MFR_BUILDCRAFT_SHA256=0a739ab7462f9e6d451a880ff2644ced06d986e6f43fad5c73a592ea2603af4d
+MFR_AE2_URL=https://downloads.gtnewhorizons.com/Mods_for_Jenkins/appliedenergistics2-rv3-beta-22-dev.jar
+MFR_AE2_SHA256=03ed183d6b77c0c6c75de9dcb13ded3a65003e04fa1942cf815c9771cc6455c2
