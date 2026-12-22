@@ -533,8 +533,10 @@ src/main/java/io/github/gengyunmaster/demonshardspawnfix/asm/DemonShardSpawnFixC
 src/main/java/io/github/gengyunmaster/demonshardspawnfix/asm/AutoSpawnerTransformer.java
 src/main/java/io/github/gengyunmaster/demonshardspawnfix/hook/AutoSpawnerHook.java
 src/main/resources/mcmod.info
+verification/src/io/github/gengyunmaster/demonshardspawnfix/verification/TransformerVerification.java
 
 scripts/prepare-upstream.sh
+scripts/prepare-bloodmagic.sh
 scripts/package-dev-jar.py
 scripts/verify-transformer.sh
 scripts/verify-release.sh

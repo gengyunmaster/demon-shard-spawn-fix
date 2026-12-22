@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=../upstream.lock
 source "$ROOT_DIR/upstream.lock"
+"$ROOT_DIR/scripts/prepare-bloodmagic.sh"
 
 WORK_DIR="${UPSTREAM_WORK_DIR:-$ROOT_DIR/build/upstream}"
 SOURCE_DIR="$WORK_DIR/MineFactoryReloaded"
