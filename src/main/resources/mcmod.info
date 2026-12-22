@@ -1,0 +1,17 @@
+[
+  {
+    "modid": "demonshardspawnfix",
+    "name": "Demon Shard Spawn Fix",
+    "description": "Preserves the captured Blood Magic dropCrystal state when MineFactory Reloaded Auto-Spawners create exact copies of Demon Grunts.",
+    "version": "${version}",
+    "license": "MIT",
+    "mcversion": "1.7.10",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["gengyunmaster"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["Forge", "AWWayofTime", "MineFactoryReloaded"]
+  }
+]
