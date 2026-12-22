@@ -534,6 +534,7 @@ src/main/java/io/github/gengyunmaster/demonshardspawnfix/asm/AutoSpawnerTransfor
 src/main/java/io/github/gengyunmaster/demonshardspawnfix/hook/AutoSpawnerHook.java
 src/main/resources/mcmod.info
 verification/src/io/github/gengyunmaster/demonshardspawnfix/verification/TransformerVerification.java
+verification/src/io/github/gengyunmaster/demonshardspawnfix/verification/launch/VerificationTweaker.java
 
 scripts/prepare-upstream.sh
 scripts/prepare-bloodmagic.sh
@@ -695,6 +696,10 @@ At minimum, verify:
 - the non-target class path returns unchanged bytes;
 - a missing or duplicated target call produces a failure in the development verification harness;
 - the compiled runtime hook references the expected MCP method before reobfuscation;
+- the development hook test restores captured `false` and `true` values independently of the constructor state;
+- the development hook test leaves the existing state unchanged when the NBT key is absent;
+- the development hook test invokes the original reader exactly once with the supplied tag;
+- the development hook test covers both captured values for all ten supported concrete grunt classes;
 - the released hook references `func_70037_a` after reobfuscation.
 
 Verification code and temporary transformed classes must not enter the release JAR.

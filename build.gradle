@@ -38,6 +38,25 @@ dependencies {
     compile files("libs/MineFactoryReloaded-reference-dev.jar")
 }
 
+sourceSets {
+    verification {
+        java.srcDir "verification/src"
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+task verifyTransformer(type: JavaExec) {
+    dependsOn verificationClasses
+    classpath = sourceSets.verification.runtimeClasspath
+    main = "net.minecraft.launchwrapper.Launch"
+    args "--tweakClass", "io.github.gengyunmaster.demonshardspawnfix.verification.launch.VerificationTweaker"
+}
+
+tasks.withType(JavaExec).matching { it.name in ["runClient", "runServer", "debugClient", "debugServer"] }.all {
+    jvmArgs "-Dfml.coreMods.load=io.github.gengyunmaster.demonshardspawnfix.asm.DemonShardSpawnFixCorePlugin"
+}
+
 // ForgeGradle 1.2-1.0.12 assigns fieldCsv twice and leaves method remapping unset.
 reobf {
     methodCsv = new net.minecraftforge.gradle.delayed.DelayedFile(project, "{MCP_DATA_DIR}/methods.csv", minecraft.plugin)
