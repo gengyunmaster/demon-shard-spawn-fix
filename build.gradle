@@ -1,0 +1,109 @@
+import java.io.BufferedOutputStream
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.util.TimeZone
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.minecraftforge.net/" }
+        maven { url = "https://oss.sonatype.org/content/repositories/snapshots/" }
+    }
+    dependencies {
+        classpath "com.anatawa12.forge:ForgeGradle:1.2-1.0.12"
+    }
+}
+
+apply plugin: "java"
+apply plugin: "forge"
+
+group = "io.github.gengyunmaster"
+version = "1.0.0"
+archivesBaseName = "DemonShardSpawnFix"
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+minecraft {
+    version = "1.7.10-10.13.4.1614-1.7.10"
+    runDir = "run"
+}
+
+dependencies {
+    compile files("libs/BloodMagic-reference-dev.jar")
+    compile files("libs/MineFactoryReloaded-reference-dev.jar")
+}
+
+// ForgeGradle 1.2-1.0.12 assigns fieldCsv twice and leaves method remapping unset.
+reobf {
+    methodCsv = new net.minecraftforge.gradle.delayed.DelayedFile(project, "{MCP_DATA_DIR}/methods.csv", minecraft.plugin)
+}
+
+processResources {
+    from "LICENSE"
+    inputs.property "version", project.version
+    filesMatching("mcmod.info") {
+        expand version: project.version
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = "UTF-8"
+}
+
+jar {
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+    manifest {
+        attributes "Implementation-Title": archivesBaseName,
+                "Implementation-Version": version,
+                "Implementation-Vendor": group,
+                "FMLCorePlugin": "io.github.gengyunmaster.demonshardspawnfix.asm.DemonShardSpawnFixCorePlugin",
+                "FMLCorePluginContainsFMLMod": "true"
+    }
+}
+
+task normalizeJar {
+    dependsOn reobf
+    outputs.upToDateWhen { false }
+    doLast {
+        TimeZone originalTimeZone = TimeZone.default
+        TimeZone.default = TimeZone.getTimeZone("UTC")
+        try {
+            File inputJar = jar.archivePath
+            File normalizedJar = Files.createTempFile(inputJar.parentFile.toPath(), "normalized", ".jar").toFile()
+            new ZipFile(inputJar).withCloseable { zip ->
+                List<ZipEntry> entries = []
+                zip.entries().each { entry -> entries.add(entry) }
+                entries.sort { left, right -> left.name <=> right.name }
+                new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(normalizedJar))).withCloseable { output ->
+                    entries.each { entry ->
+                        ZipEntry normalizedEntry = new ZipEntry(entry.name)
+                        normalizedEntry.time = 315532800000L
+                        normalizedEntry.method = entry.method
+                        normalizedEntry.comment = entry.comment
+                        if (entry.method == ZipEntry.STORED) {
+                            normalizedEntry.size = entry.size
+                            normalizedEntry.compressedSize = entry.compressedSize
+                            normalizedEntry.crc = entry.crc
+                        }
+                        output.putNextEntry(normalizedEntry)
+                        if (!entry.directory) {
+                            zip.getInputStream(entry).withCloseable { input -> output << input }
+                        }
+                        output.closeEntry()
+                    }
+                }
+            }
+            Files.move(normalizedJar.toPath(), inputJar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            TimeZone.default = originalTimeZone
+        }
+    }
+}
+
+assemble.dependsOn normalizeJar

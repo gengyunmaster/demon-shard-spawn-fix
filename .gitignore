@@ -1,0 +1,7 @@
+/.gradle/
+/.toolchain/
+/build/
+/run/
+/libs/*.jar
+*.class
+*.log
