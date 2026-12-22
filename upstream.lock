@@ -1,7 +1,13 @@
+ADDON_BUILD_JDK_DISTRIBUTION=Temurin
+ADDON_BUILD_JDK_URL=https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
+ADDON_BUILD_JDK_SHA256=27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095
 BM_REPOSITORY=https://github.com/DrParadox7/BloodMagic.git
 BM_REVISION=e885b9c3feb5999c28ac5201c05ad16d8555df68
 BM_DEV_SHA256=4d58d67e202190ad8514322914aa2fed20427fe09b7a9315a0ee82a3c90f7af3
 BM_BUILD_JAVAC=17.0.21.1
+BM_BUILD_JDK_DISTRIBUTION=Temurin
+BM_BUILD_JDK_URL=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
+BM_BUILD_JDK_SHA256=0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4
 MFR_REPOSITORY=https://github.com/DrParadox7/MineFactoryReloaded.git
 MFR_REVISION=7f022ca8b34e07229fc030b9ba83bfd20c94cd0e
 MFR_DEV_SHA256=235828e4ef3563c1885638ca7e6a1119616226e79de5340a60400a9a8bbd3090
