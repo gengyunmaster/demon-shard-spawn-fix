@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Check release availability
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must use the MAJOR.MINOR.PATCH format"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "Tag v$VERSION already exists"
+            exit 1
+          fi
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists"
+            exit 1
+          fi
+
+      - name: Set up JDK 8
+        id: jdk8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8.0.514'
+
+      - name: Set up JDK 17
+        id: jdk17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17.0.21.1'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'build.gradle') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Cache upstream development JARs
+        uses: actions/cache@v4
+        with:
+          path: |
+            libs/BloodMagic-reference-dev.jar
+            libs/MineFactoryReloaded-reference-dev.jar
+          key: upstream-${{ hashFiles('upstream.lock', 'scripts/prepare-upstream.sh', 'scripts/prepare-bloodmagic.sh', 'scripts/package-dev-jar.py') }}
+
+      - name: Verify reproducible build
+        env:
+          JAVA_HOME: ${{ steps.jdk8.outputs.path }}
+          BLOODMAGIC_JAVA_HOME: ${{ steps.jdk17.outputs.path }}
+          VERSION: ${{ inputs.version }}
+        run: ./scripts/verify-reproducible.sh "$VERSION"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v$VERSION" \
+            build/libs/DemonShardSpawnFix-$VERSION.jar \
+            build/libs/SHA256SUMS.txt \
+            --target "${{ github.sha }}" \
+            --title "Demon Shard Spawn Fix $VERSION" \
+            --generate-notes
